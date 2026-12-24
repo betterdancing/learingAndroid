@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素地牢 · 元气突袭</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <div class="title">像素地牢</div>
+    <div class="hud">
+      <div class="hpwrap"><span>HP</span><div class="bar"><i id="hpFill"></i></div><b id="hpTxt">120/120</b></div>
+      <div class="hpwrap"><span>护甲</span><div class="bar armor"><i id="armorFill"></i></div><b id="armorTxt">60/60</b></div>
+      <div>金币 <b id="goldTxt">0</b></div>
+      <div>第 <b id="depthTxt">1</b> 层</div>
+      <div>敌人 <b id="foeTxt">0</b></div>
+      <div>连杀 <b id="comboTxt">0</b></div>
+      <div>遗物 <b id="relicTxt">0</b></div>
+      <div class="wp">武器 <b id="weaponTxt">手枪</b></div>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="game" width="960" height="640"></canvas>
+    <div id="weaponIcons" class="iconbox left"></div>
+    <div id="relicIcons" class="iconbox right"></div>
+    <div id="iconTooltip"></div>
+    <div id="weaponConfirm" class="hide">
+      <div class="confirmPanel">
+        <h3>发现新武器</h3>
+        <p id="confirmText"></p>
+        <small id="confirmDesc"></small>
+        <div class="confirmBtns">
+          <button id="confirmYes">替换</button>
+          <button id="confirmNo">放弃</button>
+        </div>
+      </div>
+    </div>
+    <div id="overlay">
+      <h2 id="ovTitle">像素地牢 · 元气突袭</h2>
+      <p id="ovText">拿起枪械闯进宽敞的地牢，边走位边射击。<br>WASD 自由移动，鼠标瞄准、左键射击；也可以按 J/空格 自动瞄准开火。<br>每层至少有一只精英怪，击败它会掉落遗物或遗物升级。<br>拾取武器箱换枪，收集遗物强化自己，找到传送门进入下一层。</p>
+      <button id="ovBtn">开始突袭</button>
+    </div>
+  </div>
+  <div id="relicBar" class="relicbar"><span>遗物：暂无（击败金色精英怪获取）</span></div>
+  <p class="tip"><kbd>W A S D</kbd> 移动 &nbsp; <kbd>鼠标</kbd> 瞄准 &nbsp; <kbd>左键</kbd>/<kbd>J</kbd>/<kbd>空格</kbd> 射击 &nbsp; <kbd>Q</kbd> 换枪 &nbsp; <kbd>E</kbd> 商店购买 &nbsp; <kbd>M</kbd> 地图 &nbsp; <kbd>R</kbd> 重开</p>
+</div>
+
+<script src="js/01_core.js"></script>
+<script src="js/02_combat.js"></script>
+<script src="js/03_render.js"></script>
+</body>
+</html>
